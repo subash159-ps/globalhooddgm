@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/brand/logo";
 import { mainNav } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white text-neutral-900">
+    <header className="sticky top-0 z-50 border-b border-border bg-background text-foreground">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="shrink-0">
           <Logo showTagline />
@@ -35,8 +36,8 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "block py-[10px] font-medium! text-[18px] leading-6 [font-family:var(--font-figtree),sans-serif] transition-colors hover:text-[#1d4ed8]",
-                  active ? "text-[#1d4ed8]" : "text-[#161616]",
+                  "block py-[10px] font-medium! text-[18px] leading-6 [font-family:var(--font-figtree),sans-serif] transition-colors hover:text-[#1d4ed8] dark:hover:text-blue-400",
+                  active ? "text-[#1d4ed8] dark:text-blue-400" : "text-[#161616] dark:text-neutral-100",
                 )}
               >
                 {item.label}
@@ -45,7 +46,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-4 md:flex">
+          <ThemeToggle />
           <Button nativeButton={false} render={<Link href="/contact" />}>
             Get Free Consultation
           </Button>
@@ -57,7 +59,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-neutral-900 hover:bg-neutral-100 hover:text-neutral-900 md:hidden"
+                className="text-foreground hover:bg-muted hover:text-foreground md:hidden"
                 aria-label="Open menu"
               />
             }
@@ -81,6 +83,10 @@ export function Navbar() {
                   {item.label}
                 </Link>
               ))}
+              <div className="flex items-center justify-between px-2 py-2.5">
+                <span className="text-base font-medium text-foreground">Dark mode</span>
+                <ThemeToggle />
+              </div>
               <Button
                 onClick={() => setOpen(false)}
                 nativeButton={false}

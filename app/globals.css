@@ -151,6 +151,15 @@
   h4 {
     color: #111827;
   }
+  .dark body {
+    color: var(--foreground);
+  }
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4 {
+    color: #f9fafb;
+  }
 }
 
 @keyframes float-y {
